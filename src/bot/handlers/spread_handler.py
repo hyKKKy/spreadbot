@@ -13,14 +13,10 @@ async def handle_spread(message: Message):
         if len(data) != 3:
             raise ValueError()
 
-        buy_price = float(data[0])
-        sell_price = float(data[1])
-        amount = float(data[2])
-
         result = calculate_spread(
-            buy_price,
-            sell_price,
-            amount,
+            data[0],
+            data[1],
+            data[2],
         )
 
         await message.answer(
@@ -32,4 +28,5 @@ async def handle_spread(message: Message):
         await message.answer(
             "Send data in format:\n"
             "price1 price2 amount\n"
+            "Example: 12.5 13,2 100\n"
         )

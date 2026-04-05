@@ -1,12 +1,29 @@
-def calculate_spread(buy_price: float, sell_price: float, amount: float) -> dict[str, float]:
-    if buy_price <= 0 or sell_price <= 0 or amount <= 0:
-        raise ValueError("Buy price, sell price, and amount must be greater than zero.")
-    
-    if sell_price <= buy_price:
-        sell_price, buy_price = buy_price, sell_price
+def parse_number(value: str | float) -> float:
+    normalized_value = str(value).strip().replace(",", ".")
 
-    buy_cost = buy_price * amount
-    sell_revenue = sell_price * amount
+    try:
+        return float(normalized_value)
+    except ValueError as exc:
+        raise ValueError(f"Invalid number: {value}") from exc
+
+
+def calculate_spread(
+    buy_price: str | float,
+    sell_price: str | float,
+    amount: str | float,
+) -> dict[str, float]:
+    buy_price_value = parse_number(buy_price)
+    sell_price_value = parse_number(sell_price)
+    amount_value = parse_number(amount)
+
+    if buy_price_value <= 0 or sell_price_value <= 0 or amount_value <= 0:
+        raise ValueError("Buy price, sell price, and amount must be greater than zero.")
+
+    if sell_price_value <= buy_price_value:
+        sell_price_value, buy_price_value = buy_price_value, sell_price_value
+
+    buy_cost = buy_price_value * amount_value
+    sell_revenue = sell_price_value * amount_value
     profit = sell_revenue - buy_cost
     spread_percent = (profit / buy_cost) * 100
 
